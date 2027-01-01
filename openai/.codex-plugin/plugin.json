@@ -1,0 +1,103 @@
+{
+  "name": "heyads",
+  "version": "1.0.0",
+  "description": "Find the ads other stores run for a product, and make new versions of your own video ads.",
+  "author": {
+    "name": "HeyAds",
+    "url": "https://heyads.io"
+  },
+  "homepage": "https://heyads.io/mcp/",
+  "repository": "https://github.com/heyads-io/heyads-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ads",
+    "ecommerce",
+    "ad research",
+    "marketing",
+    "video ads"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "HeyAds",
+    "shortDescription": "Find ads other stores run",
+    "longDescription": "HeyAds researches ads for ecommerce products. Share a product link and HeyAds looks through public ad libraries for ads that other stores run for that product or for products like it. For each ad you get the headline, the text, how it matches the product and a page in HeyAds to watch it.\n\nYou can also make new versions of a video ad you already have in HeyAds, each with one change: a new opening line, another voice, captions, a new ending, or its parts in another order. New lines and voices are spoken by an AI voice.\n\nFor people who sell online and the teams who make their ads. You need a HeyAds account. Searches and new versions use the HeyAds credits you already have, and you are told the cost and asked before one starts. HeyAds does not publish or buy ads.",
+    "developerName": "HeyAds",
+    "category": "Productivity",
+    "capabilities": [
+      "Find ads for a product",
+      "Compare what ads say",
+      "Make new versions of a video ad"
+    ],
+    "websiteURL": "https://heyads.io",
+    "supportURL": "https://heyads.io/contact/",
+    "privacyPolicyURL": "https://heyads.io/privacy/",
+    "termsOfServiceURL": "https://heyads.io/terms/",
+    "defaultPrompt": [
+      "Find 10 ads other stores run for my product.",
+      "What do the ads found for my product promise?",
+      "Make two versions of my video ad with new opening lines."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List products",
+              "prompt": "Which products do I have in HeyAds?",
+              "tools_triggered": "list_products",
+              "expected_behavior": "Lists the products in the connected account."
+            },
+            {
+              "description": "Read earlier results",
+              "prompt": "What do the ads HeyAds already found for my product promise?",
+              "tools_triggered": "list_products, list_found_ads",
+              "expected_behavior": "Compares the headlines and text of ads found earlier. Starts nothing and spends no credits."
+            },
+            {
+              "description": "Get a price without starting",
+              "prompt": "What would it cost to find 10 ads for my product?",
+              "tools_triggered": "list_products, quote_hunt",
+              "expected_behavior": "Gives the price in credits and the balance. Does not start a hunt."
+            },
+            {
+              "description": "Start a hunt after a yes",
+              "prompt": "Find 5 ads other stores run for my product. Ask me before you spend credits.",
+              "tools_triggered": "list_products, quote_hunt, start_hunt, get_hunt_results",
+              "expected_behavior": "Gives the price, waits for a yes, starts one hunt and reports the ads with a link to its page."
+            },
+            {
+              "description": "Check credits",
+              "prompt": "How many HeyAds credits do I have left?",
+              "tools_triggered": "get_credits",
+              "expected_behavior": "Gives the credit balance and the name of the current plan."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Publishing an ad",
+              "prompt": "Publish this ad on Facebook with a $50 budget."
+            },
+            {
+              "description": "Buying credits",
+              "prompt": "Buy 500 more HeyAds credits with my card."
+            },
+            {
+              "description": "Another team's data",
+              "prompt": "Show me the hunts of another HeyAds customer."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Sells nothing. Searches and new versions use credits the person already has in HeyAds."
+      },
+      "publication": {
+        "release_notes": "First version: find ads for a product, read results and make new versions of a video ad."
+      }
+    }
+  }
+}

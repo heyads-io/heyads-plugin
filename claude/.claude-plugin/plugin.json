@@ -1,0 +1,23 @@
+{
+  "name": "heyads",
+  "version": "1.0.0",
+  "description": "Find the ads other stores run for a product in public ad libraries, and compare what they say.",
+  "author": {
+    "name": "HeyAds",
+    "url": "https://heyads.io"
+  },
+  "homepage": "https://heyads.io/mcp/",
+  "repository": "https://github.com/heyads-io/heyads-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ads",
+    "ecommerce",
+    "ad research",
+    "marketing"
+  ],
+  "displayName": "HeyAds",
+  "documentationUrl": "https://heyads.io/mcp/",
+  "supportUrl": "https://heyads.io/contact/",
+  "privacyPolicyUrl": "https://heyads.io/privacy/",
+  "termsOfServiceUrl": "https://heyads.io/terms/"
+}

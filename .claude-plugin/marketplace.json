@@ -1,0 +1,16 @@
+{
+  "name": "heyads",
+  "owner": {
+    "name": "HeyAds"
+  },
+  "metadata": {
+    "description": "HeyAds for Claude"
+  },
+  "plugins": [
+    {
+      "name": "heyads",
+      "source": "./claude",
+      "description": "Find the ads other stores run for a product in public ad libraries, and compare what they say."
+    }
+  ]
+}

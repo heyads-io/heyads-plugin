@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "heyads",
+  "version": "1.0.0",
+  "description": "Find the ads other stores run for a product, and make new versions of your own video ads.",
+  "author": {
+    "name": "HeyAds",
+    "url": "https://heyads.io"
+  },
+  "homepage": "https://heyads.io/mcp/",
+  "repository": "https://github.com/heyads-io/heyads-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ads",
+    "ecommerce",
+    "ad research",
+    "marketing",
+    "video ads"
+  ]
+}

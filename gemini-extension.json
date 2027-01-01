@@ -1,0 +1,10 @@
+{
+  "name": "heyads",
+  "version": "1.0.0",
+  "description": "Find the ads other stores run for a product, and make new versions of your own video ads.",
+  "mcpServers": {
+    "heyads": {
+      "httpUrl": "https://mcp.heyads.io"
+    }
+  }
+}
